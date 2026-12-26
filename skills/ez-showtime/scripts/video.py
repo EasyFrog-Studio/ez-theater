@@ -5,23 +5,17 @@ python video.py <page.html>
 Prints the path of the video. Frames are rendered one by one, so a slow machine still gives a smooth video.
 """
 import argparse
-import base64
 import pathlib
 import shutil
 import subprocess
 import sys
 import tempfile
 
-from playwright.sync_api import sync_playwright
-
+from browser import Failed, photos
 from stage import unused
 
 ENCODING = ["-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-threads", "4", "-movflags", "+faststart"]
-
-
-class Failed(Exception):
-    """No video was made; the message says why."""
 
 
 def find_ffmpeg():
@@ -36,16 +30,7 @@ def find_ffmpeg():
 
 
 def frames(page, fps):
-    with sync_playwright() as p:
-        browser = p.chromium.launch(args=["--disable-gpu"])
-        tab = browser.new_page(viewport={"width": 1920, "height": 1080})
-        tab.goto(page.resolve().as_uri())
-        if not tab.evaluate("Boolean(window.show && show.snapshot)"):
-            raise Failed(f"not a show page: {page.name}")
-        for i in range(round(tab.evaluate("show.total") * fps)):
-            shot = tab.evaluate("t => { show.seek(t); return show.snapshot(); }", i / fps)
-            yield base64.b64decode(shot.partition(",")[2])
-        browser.close()
+    return (photo for _, photo in photos(page, lambda total, _: (i / fps for i in range(round(total * fps)))))
 
 
 def feed(encoder, frame):

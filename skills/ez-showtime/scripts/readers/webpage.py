@@ -12,8 +12,9 @@ import re
 
 import numpy as np
 from PIL import Image
-from playwright.sync_api import Error, TimeoutError, sync_playwright
+from playwright.sync_api import Error, TimeoutError
 
+from browser import sync_playwright
 from readers.private import is_label, masked_words
 
 WIDE, TALLEST, TILE = 1280, 9600, 1600

@@ -143,7 +143,7 @@ python -m pytest tests --ignore=tests/test_run_capped.py
 
 - Each show has three stages: `scripts/readers/` (for the AI work replay, `scripts/office.py` in `ez-ai-office`) reads the files → `*-plan.js` or `clock.js` decides what happens when → the other files draw it.
 - Every moment on screen depends only on the time, so you can jump around in it or record it frame by frame.
-- Each skill must work when installed alone, so the files both need (`stage.py`, `video.py`, `run_capped.py`, `page.html`, `references/video.md` and the three JS files in `shared/`) exist once in each. After changing one, copy it to the other. `tests/test_skills.py` checks that they match.
+- Each skill must work when installed alone, so the files both need (`stage.py`, `browser.py`, `look.py`, `video.py`, `run_capped.py`, `page.html`, `references/video.md` and the three JS files in `shared/`) exist once in each. After changing one, copy it to the other. `tests/test_skills.py` checks that they match.
 - All the JS files of a page are joined into one, so top-level names must not repeat.
 - The AI work replay may show only words written in `scripts/` and `assets/office/` of `ez-ai-office`, numbers, and a name the user chose. Please keep to this when you add new actions.
 

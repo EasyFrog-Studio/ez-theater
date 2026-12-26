@@ -71,7 +71,9 @@ To record a video, Playwright and ffmpeg are needed; to look at the page, Playwr
 
 ## 2. Look, then hand over
 
-1. Photograph the page with Playwright: `show.seek(t)` holds the picture at second `t`, and `show.snapshot()` returns it as a JPEG data URL. Look at the middle and at one second before `show.total`; the counts are the session's.
+The page is finished as the command wrote it: hand over that file, and leave it and the scripts unchanged. When something looks wrong or is missing, tell the user instead.
+
+1. Run `python "<skill>/scripts/look.py" "<page.html>"` and look at each photo it names; the counts are the session's.
 2. Tell the user the path and how to watch: double-click, F11 for full screen.
 3. Ask them to look once more before they share it.
 4. They ask what they are looking at → [references/meaning.md](references/meaning.md). They want a video file → [references/video.md](references/video.md).

@@ -143,7 +143,7 @@ python -m pytest tests --ignore=tests/test_run_capped.py
 
 - 每種特效分三段：`scripts/readers/`（重播 AI 工作是 `ez-ai-office` 的 `scripts/office.py`）讀檔 → `*-plan.js` 或 `clock.js` 決定什麼時候做什麼 → 其他檔案負責畫。
 - 畫面上任何一刻都只由時間決定，所以可以跳著播，也能逐格錄影。
-- 每個 skill 要能單獨安裝，所以兩邊都用到的檔案（`stage.py`、`video.py`、`run_capped.py`、`page.html`、`references/video.md` 和 `shared/` 裡的三個 JS）各放一份。改了一邊就複製到另一邊，`tests/test_skills.py` 會檢查兩邊一樣。
+- 每個 skill 要能單獨安裝，所以兩邊都用到的檔案（`stage.py`、`browser.py`、`look.py`、`video.py`、`run_capped.py`、`page.html`、`references/video.md` 和 `shared/` 裡的三個 JS）各放一份。改了一邊就複製到另一邊，`tests/test_skills.py` 會檢查兩邊一樣。
 - 一個頁面的 JS 檔全部合在一起，最外層的名稱不能重複。
 - 重播 AI 工作的頁面，只能出現寫死在 `ez-ai-office` 的 `scripts/`、`assets/office/` 裡的詞、數字，和使用者自己取的名稱。新增動作時請守住這條。
 

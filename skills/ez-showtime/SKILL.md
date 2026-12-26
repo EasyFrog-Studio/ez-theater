@@ -39,9 +39,9 @@ A missing Python package or program: name it, and install it with `pip install -
 
 ## 4. Look, then hand over
 
-1. Photograph the page with Playwright: `show.seek(t)` holds the picture at second `t`, and `show.snapshot()` returns it as a JPEG data URL. Look at every photo and compare it with the user's file:
-   - workbook: `show.finished`.
-   - film and website: every 2 seconds from `show.finished` to `show.total`, since the film plays and the page scrolls there.
+The page is finished as the command wrote it: hand over that file, and leave it and the scripts unchanged. When something looks wrong or is missing, tell the user instead.
+
+1. Run `python "<skill>/scripts/look.py" "<page.html>"`, for a film or a website with `--closing`, since the film plays and the page scrolls there. Look at each photo it names and compare it with the user's file.
 
    Private text still readable → build again with the reference's way to hide it.
 2. Tell the user the path and how to watch: double-click, F11 for full screen. Pass on what the command listed after 「畫面裡沒有重現」; when it listed nothing, nothing is missing.
