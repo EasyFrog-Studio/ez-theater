@@ -26,7 +26,7 @@ Excel、影片、網頁各有**科技風**和**溫暖可愛風**。重播 AI 工
 先裝好 Claude Code 或 Codex、Git 和 Python 3.10 以上。Windows 請在 Git Bash 裡執行下面的指令。
 
 ```bash
-git clone https://github.com/EasyDove/ez-theater.git
+git clone https://github.com/EasyFrog-Studio/ez-theater.git
 cd ez-theater
 pip install -r skills/ez-showtime/scripts/requirements.txt
 playwright install chromium

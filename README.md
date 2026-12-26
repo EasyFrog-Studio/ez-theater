@@ -26,7 +26,7 @@ Excel, video and web page each come in a **high-tech style** and a **warm, cute 
 First install Claude Code or Codex, Git and Python 3.10 or later. On Windows, run the commands below in Git Bash.
 
 ```bash
-git clone https://github.com/EasyDove/ez-theater.git
+git clone https://github.com/EasyFrog-Studio/ez-theater.git
 cd ez-theater
 pip install -r skills/ez-showtime/scripts/requirements.txt
 playwright install chromium
