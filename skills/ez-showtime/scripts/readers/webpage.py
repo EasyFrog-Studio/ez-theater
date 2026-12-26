@@ -697,8 +697,8 @@ def opened(browser, path, tags, **screen):
     """The page as a double click shows it, brought to rest, with nothing private left in it, and what stands where."""
     context = browser.new_context(bypass_csp=True, **screen)
     context.add_init_script(EARLY)
-    tab, uri, lost, sheets = context.new_page(), path.resolve().as_uri(), set(), []
-    tab.on("requestfailed", lambda one: one.resource_type == "image" and one.failure != "net::ERR_ABORTED" and lost.add(one.url))
+    tab, uri, lost, sheets = context.new_page(), path.resolve().as_uri(), {"image": set(), "stylesheet": set(), "script": set(), "font": set()}, []
+    tab.on("requestfailed", lambda one: one.resource_type in lost and one.failure != "net::ERR_ABORTED" and lost[one.resource_type].add(one.url))
     tab.route(uri, lambda route: route.fulfill(body=tags.numbered, content_type="text/html; charset=utf-8"))
     try:
         tab.goto(uri, wait_until="load", timeout=min(30000, PATIENCE))
@@ -735,7 +735,7 @@ def opened(browser, path, tags, **screen):
         by_script = not inline and sheet["sourceURL"] in ("", uri)
         asked = media.get(sheet["startLine"] + 1 if inline else sheet["sourceURL"])
         rules += [rule | {"when": [["media", asked], *rule["when"]] if asked else rule["when"], "by_script": by_script, "place": (sheet["sourceURL"], sheet["startLine"], sheet["startColumn"], n)} for n, rule in enumerate(written)]
-    return tab, tab.evaluate(TEXTS) | {"lost": len(lost), "moving": moving, "sheets": rules}
+    return tab, tab.evaluate(TEXTS) | {"lost": len(lost.pop("image")), "unread": sum(map(len, lost.values())), "moving": moving, "sheets": rules}
 
 
 def covered_page(tab, read, words, unseen=()):
@@ -924,7 +924,7 @@ def read_page(path, hide=(), show=()):
     unwritten, broken = sum(section["lines"] is None for section in sections), max(seen["broken"], read["lost"])
     missing = [said for said, true in ((f"第 {TALLEST} 點以下的頁面", seen["h"] > TALLEST), (f"第 {WIDE} 點以右的頁面", seen["w"] > WIDE + 40),
                                        (f"{seen['inside']} 個要在裡面捲動的區塊（只有開頭）", seen["inside"]), (f"{seen['frames']} 個內嵌的頁面（已模糊）", seen["frames"]),
-                                       (f"{broken} 張讀不到的圖片", broken), ("一直在動的部分（停在某一刻的樣子）", read["moving"]),
+                                       (f"{broken} 張讀不到的圖片", broken), (f"{read['unread']} 個讀不到的樣式、程式或字型檔", read["unread"]), ("一直在動的部分（停在某一刻的樣子）", read["moving"]),
                                        (f"{unwritten} 個區塊的原始碼（檔案裡找不到對應的標記）", unwritten), ("由程式加上的樣式規則", any(where and rule["by_script"] for rule, where in zip(sheets, matched)))) if true]
     data = {"page": {"w": WIDE, "h": h, "lines": markup.count("\n") + (not markup.endswith("\n")), "bytes": len(raw), "cut": seen["h"] > TALLEST},
             "full": {"h": TILE, "tiles": tiles(full)}, "phone": {"w": PHONE_WIDE, "h": phone.height, "tile": TILE, "tiles": tiles(phone), "rules": len(narrow_rules)}, "narrower": between,

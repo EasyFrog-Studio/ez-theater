@@ -548,6 +548,8 @@ def test_a_page_that_scrolls_inside_a_part_is_shown_in_full_and_what_stays_out_i
     assert missing == [] and data["page"]["h"] == 3200 and abs(picture(data, "full")[2600, 600] - 0x44).max() < 6
     _, missing = webpage.read_page(written("<body><h1>字</h1><div style='height:200px;overflow:auto'><p style='height:900px'>長</p></div><div style='width:2000px;height:20px;background:#abc'></div><div style='width:90px;height:90px;background:url(gone.png)'></div></body></html>"))
     assert missing == ["第 1280 點以右的頁面", "1 個要在裡面捲動的區塊（只有開頭）", "1 張讀不到的圖片"]
+    _, missing = webpage.read_page(written("<head><link rel='stylesheet' href='gone.css'><script src='gone.js'></script></head><body><h1>字</h1><script src='gone.js'></script></body></html>"))
+    assert missing == ["2 個讀不到的樣式、程式或字型檔"]
 
 
 def test_words_are_shown_or_hidden_on_request(written):

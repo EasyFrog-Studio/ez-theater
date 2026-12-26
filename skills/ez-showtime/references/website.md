@@ -9,7 +9,7 @@ A whole crew of pointers builds the user's page in a code editor at once. Each i
    python "<skill>/scripts/website.py" "<page.html>" --style <tech|cozy>
    ```
 
-   `tech` is 「一個網頁的誕生」, `cozy` 「貓咪的網頁工作室」. The page is opened in a browser, so its scripts run and it may load what it links to from the internet, as when the user opens it. Example: `examples/website/cafe.html`, `launch.html`.
+   `tech` is 「一個網頁的誕生」, `cozy` 「貓咪的網頁工作室」. The page is opened in a browser, so its scripts run and it may load what it links to from the internet, as when the user opens it. In a sandbox without network, as Codex has by default, a page that links to such things comes out bare, and the command names what it could not read: ask the user to let you run it with network access, and build again. Example: `examples/website/cafe.html`, `launch.html`.
 3. **Mind what the page tells.** Phone numbers, accounts, addresses, names after 「我是」 or in a table under 「姓名」, filled-in fields and embedded pages are pixelated by rules; words inside a picture are never seen. Read the page yourself: `--hide "<words>"` covers words wherever they stand, `--show "<words>"` leaves words readable, such as a shop's public phone number once the user agrees.
 
 Then go on with step 4 of SKILL.md.
