@@ -10,6 +10,20 @@ This is a set of agent skills. They work in [Claude Code](https://code.claude.co
 
 **The content and the numbers come from your files or from the record of the AI's work. Who does it, in what order and how fast is acted.**
 
+## Watch the work take shape
+
+### Excel · Annual profit and loss
+
+![Animated Excel demo showing cursors filling formulas and assembling an annual report](docs/demos/excel.gif)
+
+### Video editing · Café ad
+
+![Animated video editing demo showing cursors arranging café footage and subtitles on a timeline](docs/demos/video.gif)
+
+### Website building · Event landing page
+
+![Animated website demo showing code and a browser preview growing section by section](docs/demos/website.gif)
+
 ## The skills
 
 | Skill | What you have | What you will see |
