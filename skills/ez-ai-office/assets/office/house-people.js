@@ -22,7 +22,7 @@ function aura(c, x, y, radius, color, alpha) {
 Object.entries({ write: '編輯', run: '測試員', web: '查詢員', other: '總務' }).forEach(([kind, name]) => { TOOLBOX[kind].name = name; });
 ACTORS.filter(actor => actor.role === 'tool').forEach(actor => { actor.name = TOOLS[actor.kind].name; });
 const HOUSE_MIXED = TEAM.some(actor => actor.model === 'codex' || actor.model === 'gpt');
-if (HOUSE_MIXED) ACTORS[0].name = 'Claude 店長';
+if (HOUSE_MIXED) ACTORS[0].name = `${SHOW.leader} 店長`;
 Object.assign(ICONS, {
   write: ['.......rr', '......yrr', '.....yyy.', '....yyy..', '...yyy...', '..yyy....', '.nyy.....', '.nn......'],
   run: ['rrrrrrrrr', 'rkkkkkkkr', 'rkykkkkkr', 'rkkykkkkr', 'rkykkkkkr', 'rkkkkyykr', 'rkkkkkkkr', 'rrrrrrrrr'],

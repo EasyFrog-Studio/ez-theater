@@ -389,7 +389,7 @@ const MIXED_MODELS = TEAM.some(a => a.model === 'codex' || a.model === 'gpt');
 
 ACTORS.forEach(actor => {
   const { i } = actor, look = LOOKS[actor.role === 'lead' ? 'lead' : actor.model];
-  const name = { lead: MIXED_MODELS ? 'Claude 主管' : look.name, tool: TOOLS[actor.kind]?.name, agent: `${look.name} ${two(i)}` }[actor.role];
+  const name = { lead: MIXED_MODELS ? `${SHOW.leader} 主管` : look.name, tool: TOOLS[actor.kind]?.name, agent: `${look.name} ${two(i)}` }[actor.role];
   const short = { lead: '主管', tool: `T${two(i)}`, agent: look.name[0] + two(i) }[actor.role];
   Object.assign(actor, { look, name, short });
 });

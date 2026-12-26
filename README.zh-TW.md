@@ -6,7 +6,7 @@
 
 這個專案的目的，是把 AI 操作的抽象過程，轉換成視覺化的效果。
 
-這裡是一組 [Claude Code](https://code.claude.com/docs) 的 skill，每一個都能單獨安裝。你給它一份做好的成品，它給你一個 HTML 檔，點兩下就能播，也可以再錄成影片。
+這裡是一組 skill，在 [Claude Code](https://code.claude.com/docs) 和 [Codex](https://developers.openai.com/codex) 都能用，每一個都能單獨安裝。你給它一份做好的成品，它給你一個 HTML 檔，點兩下就能播，也可以再錄成影片。
 
 **內容和數字來自你的檔案或 AI 的工作紀錄；誰在動手、先後順序和速度，是演出來的。**
 
@@ -14,7 +14,7 @@
 
 | Skill | 你有什麼 | 你會看到什麼 |
 |---|---|---|
-| `ez-ai-office` | 一段請 AI 做過事的 Claude Code 對話 | 一群像素小人在科技感的工作現場，或貓咪當店長的房子裡，把剛才做的事演一遍 |
+| `ez-ai-office` | 一段請 AI 做過事的 Claude Code 或 Codex 對話 | 一群像素小人在科技感的工作現場，或貓咪當店長的房子裡，把剛才做的事演一遍 |
 | `ez-showtime` | 一份做好的 Excel（`.xlsx`、`.xlsm`） | 一群滑鼠游標在試算表的視窗裡合併資料、整欄運算、畫出圖表 |
 | `ez-showtime` | 一支輸出好的影片 | 一群滑鼠游標在剪輯軟體的視窗裡，把它一段一段剪出來 |
 | `ez-showtime` | 一個能直接用瀏覽器打開的網頁檔（`.html`） | 一群滑鼠游標在程式編輯器裡寫它，旁邊的預覽一塊一塊長出來 |
@@ -23,7 +23,7 @@ Excel、影片、網頁各有**科技風**和**溫暖可愛風**。重播 AI 工
 
 ## 安裝
 
-先裝好 [Claude Code](https://code.claude.com/docs)、Git 和 Python 3.10 以上。Windows 請在 Git Bash 裡執行下面的指令。
+先裝好 Claude Code 或 Codex、Git 和 Python 3.10 以上。Windows 請在 Git Bash 裡執行下面的指令。
 
 ```bash
 git clone https://github.com/EasyDove/ez-theater.git
@@ -38,26 +38,36 @@ playwright install chromium
 pip install -r skills/ez-ai-office/scripts/requirements.txt
 ```
 
-再把想要的 skill 整個資料夾複製到你的 skills 資料夾，只要一個就只複製那一個。Windows 也可以用檔案總管，複製到 `C:\Users\你的名稱\.claude\skills`，沒有這個資料夾就自己建一個：
+再把想要的 skill 整個資料夾複製到你的 skills 資料夾，只要一個就只複製那一個。
+
+用 Claude Code：
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r skills/ez-ai-office ~/.claude/skills/
-cp -r skills/ez-showtime ~/.claude/skills/
+cp -r skills/ez-ai-office skills/ez-showtime ~/.claude/skills/
 ```
+
+用 Codex：
+
+```bash
+mkdir -p ~/.agents/skills
+cp -r skills/ez-ai-office skills/ez-showtime ~/.agents/skills/
+```
+
+Windows 也可以用檔案總管複製，位置是 `C:\Users\你的名稱` 裡的 `.claude\skills` 或 `.agents\skills`，沒有就自己建一個。
 
 ## 怎麼用
 
-在放檔案的資料夾打開 Claude Code，輸入其中一個：
+在放檔案的資料夾打開 Claude Code 或 Codex，輸入 skill 的名稱。Claude Code 用 `/` 開頭，Codex 用 `$` 開頭：
 
 ```text
 /ez-ai-office
-/ez-showtime
+$ez-ai-office
 ```
 
 不知道要什麼也沒關係，它會先用白話介紹，手邊沒東西就先放一段範例給你看。
 
-已經知道要什麼，就直接說：
+已經知道要什麼，就直接說。用 Codex 時，把下面例子的 `/` 換成 `$`：
 
 ```text
 /ez-ai-office 把剛剛做的事重播成駭客風
@@ -87,7 +97,7 @@ cp -r skills/ez-showtime ~/.claude/skills/
 
 ## 隱私
 
-- 特效在你的電腦上做，不會另外上傳檔案。唯一的例外是你主動要 `ez-ai-office` 派 OpenAI 的 AI 同事做事：任務內容和它讀到的檔案會經由你電腦上的 Codex CLI 送給 OpenAI，它也能修改目前資料夾裡的檔案。你沒答應，就不會派。Claude 會看你的檔案和做好的畫面，這跟平常用 Claude Code 一樣。網頁特效會用瀏覽器打開你的網頁，網頁裡的程式會照常執行，也會照常連到網路。
+- 特效在你的電腦上做，不會另外上傳檔案。唯一的例外是你用 Claude Code，並主動要 `ez-ai-office` 派 OpenAI 的 AI 同事做事：任務內容和它讀到的檔案會經由你電腦上的 Codex CLI 送給 OpenAI，它也能修改目前資料夾裡的檔案。你沒答應，就不會派。你用的 AI 會看你的檔案和做好的畫面，這跟平常用它一樣。網頁特效會用瀏覽器打開你的網頁，網頁裡的程式會照常執行，也會照常連到網路。Codex 預設不能上網，網頁需要時會先問你。
 - 文字裡的姓名、電話、地址、帳號，會依規則自動模糊，但一定有漏網的。**影片和圖片裡的人臉、螢幕、文件都不會自動遮。**
 - 重播 AI 工作時，畫面只有固定的詞和數字（會出現 pytest、npm 這類程式名），以及你自己取的名稱，沒有檔名、完整指令或對話。
 - **分享之前，自己從頭到尾看一遍。** 要多遮什麼字，或影片的哪幾秒，直接跟它說。
@@ -95,9 +105,10 @@ cp -r skills/ez-showtime ~/.claude/skills/
 ## 已知限制
 
 - 畫面上的字是繁體中文。
+- 用 Codex 的情況，測過的是 Windows 上的 0.180 版。更舊的版本留下的對話紀錄可能讀不懂，或只演得出後來的部分。
 - Excel 一次演一張工作表。表格太大時只演左上角的部分，列數、欄數這些統計還是整張的。很長的網頁也只演前段。
-- 有些內容讀不到或畫不出來，例如由程式產生的網頁原始碼。這時 Claude 會告訴你少了什麼。
-- CapCut 沒有公開草稿格式。讀不懂，或剪接點跟影片對不上時，它會停下來說原因，Claude 再改用影片本身判斷。
+- 有些內容讀不到或畫不出來，例如由程式產生的網頁原始碼。這時 AI 會告訴你少了什麼。
+- CapCut 沒有公開草稿格式。讀不懂，或剪接點跟影片對不上時，它會停下來說原因，AI 再改用影片本身判斷。
 - 動畫沒有聲音。
 - 影片剪輯特效和錄影片需要 ffmpeg；上面的安裝步驟已經包含一份。限制電腦用量的工具只能在有 NVIDIA 顯示卡的 Windows 上用。
 
@@ -122,7 +133,7 @@ pip install pytest
 python -m pytest tests
 ```
 
-先照上面的步驟裝好 `ez-showtime` 的套件。全部約 1,850 項，會開很多次瀏覽器，要跑一陣子；只改一種特效時，跑它自己的測試檔就好。
+先照上面的步驟裝好 `ez-showtime` 的套件。全部約 1,900 項，會開很多次瀏覽器，要跑一陣子；只改一種特效時，跑它自己的測試檔就好。
 
 限制電腦用量的工具，測試只能在有 NVIDIA 顯示卡的 Windows 上跑。其他電腦請略過它：
 

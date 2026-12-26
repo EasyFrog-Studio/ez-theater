@@ -1,13 +1,15 @@
 ---
 name: ez-ai-office
-description: 把跟 AI 做完的事演給你看：一群像素小人在科技感的工作現場，或貓咪當店長的房子裡，把剛才的工作重播成循環動畫。也能先派 Claude 或 OpenAI 的 AI 同事做事，再重播。
+description: 把跟 AI 做完的事演給你看：一群像素小人在科技感的工作現場，或貓咪當店長的房子裡，把剛才的工作重播成循環動畫。也能先派 AI 同事做事，再重播。
 argument-hint: "[哪一段對話，或直接說想要什麼感覺]"
 disable-model-invocation: true
 ---
 
 # ez-ai-office
 
-Replay a Claude Code session as a looping **show**: one HTML file in which little pixel people act out what the AI did. Every number comes from the session's record; the page holds only words from closed lists and plain numbers, so nothing private reaches it. Reply in the user's language.
+Replay a Claude Code or Codex session as a looping **show**: one HTML file in which little pixel people act out what the AI did. Every number comes from the session's record; the page holds only words from closed lists and plain numbers, so nothing private reaches it. Reply in the user's language.
+
+`<skill>` stands for the folder this file is in; put its full path there in every command.
 
 When the request says nothing, or the user asks what this can do, introduce it first, the way one person tells a friend about it: short sentences, everyday words, what they will see. Leave out options, commands and style codes. For a user who writes Chinese:
 
@@ -15,9 +17,9 @@ When the request says nothing, or the user asks what this can do, introduce it f
 >
 > 要演這次的對話，還是以前的某一次？想先看看的話，我放一段範例給你。
 
-They have nothing yet, or want to see it first → build it from `${CLAUDE_SKILL_DIR}/examples/session/sample.jsonl` and tell them it is an example.
+They have nothing yet, or want to see it first → build it from `<skill>/examples/session/sample.jsonl` and tell them it is an example.
 
-An Excel file, a video or a web page is for the skill `ez-showtime`: tell the user to type `/ez-showtime`, or to install it from the same repo.
+An Excel file, a video or a web page is for the skill `ez-showtime`: tell the user to call it (`/ez-showtime` in Claude Code, `$ez-showtime` in Codex), or to install it from the same repo.
 
 When they ask for real workers to be sent out first, follow [references/dispatch.md](references/dispatch.md), then come back here.
 
@@ -25,11 +27,18 @@ When they ask for real workers to be sent out first, follow [references/dispatch
 
 Run the commands from the folder the user works in; a page lands in `./ez-theater-output/`.
 
-1. **Pick the session.** The current one is `${CLAUDE_SESSION_ID}`. For an earlier one the user describes, match their words against the `ai-title` lines in `~/.claude/projects/*/*.jsonl` and confirm the match with them when more than one fits. Done when you hold one id or transcript path.
+1. **Pick the session.** Confirm the match with the user when more than one fits what they describe.
+
+   | You are | The current session | An earlier one |
+   |---|---|---|
+   | Claude Code | `${CLAUDE_SESSION_ID}` | the `ai-title` lines in `~/.claude/projects/*/*.jsonl` |
+   | Codex | `"$CODEX_THREAD_ID"`, in PowerShell `"$env:CODEX_THREAD_ID"`, passed on by the shell | the `thread_name` in `~/.codex/session_index.jsonl` |
+
+   Either program can replay a session of the other. An id that is not found may belong to a record kept elsewhere: pass the path of its `.jsonl` file. Done when you hold one id or transcript path.
 2. **Build the page**:
 
    ```bash
-   python "${CLAUDE_SKILL_DIR}/scripts/office.py" <id or path> --style <style>
+   python "<skill>/scripts/office.py" <id or path> --style <style>
    ```
 
    Take the style from the user's words; without a hint take `hacker` and say that the others exist.
@@ -58,7 +67,7 @@ Run the commands from the folder the user works in; a page lands in `./ez-theate
 
 Done when the command has printed the page's path.
 
-To record a video, Playwright and ffmpeg are needed; to look at the page, Playwright. When one is missing, name it, and install it with `pip install -r "${CLAUDE_SKILL_DIR}/scripts/requirements.txt"` and `playwright install chromium` once the user agrees.
+To record a video, Playwright and ffmpeg are needed; to look at the page, Playwright. When one is missing, name it, and install it with `pip install -r "<skill>/scripts/requirements.txt"` and `playwright install chromium` once the user agrees.
 
 ## 2. Look, then hand over
 

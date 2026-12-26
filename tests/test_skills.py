@@ -59,9 +59,19 @@ def test_what_several_skills_carry_is_the_same_in_all():
 
 @pytest.mark.parametrize("skill", SHOWS)
 def test_every_path_a_skill_tells_of_is_there(skill):
-    told = [(page.name, path) for page in (SKILLS / skill).rglob("*.md") for path in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+)|\]\(((?:references/)?[\w-]+\.md)\)", page.read_text(encoding="utf-8"))]
+    told = [(page.name, path) for page in (SKILLS / skill).rglob("*.md") for path in re.findall(r"<skill>/([\w./-]+)|\]\(((?:references/)?[\w-]+\.md)\)", page.read_text(encoding="utf-8"))]
     missing = [(page, script or link) for page, (script, link) in told if not (SKILLS / skill / (script or link)).exists()]
     assert len(told) > 3 and missing == []
+
+
+@pytest.mark.parametrize("skill", SHOWS)
+def test_a_skill_reads_the_same_in_claude_code_and_codex(skill):
+    guide = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "`<skill>` stands for the folder this file is in" in guide
+    assert [page.name for page in (SKILLS / skill).rglob("*.md") if "CLAUDE_SKILL_DIR" in page.read_text(encoding="utf-8")] == []
+    # Each program has its own switch for "only when the user asks for it".
+    assert "\ndisable-model-invocation: true\n" in guide
+    assert "allow_implicit_invocation: false" in (SKILLS / skill / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
 
 OLD_WORDS = re.compile("暴走|超載|零秒|喵喵|幽影|行動|代號|暗號|指揮|特工|情報|重構|突擊|深網|秘技|外域|暗線|傳送門|補給|分身|全域任務|MISSION|OPERATIONS|LIVE FEED|TIMELINE|加密")

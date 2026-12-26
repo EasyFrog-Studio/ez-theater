@@ -6,7 +6,7 @@ A whole crew of pointers analyses the user's file in a spreadsheet window at onc
 2. **Build the page**:
 
    ```bash
-   python "${CLAUDE_SKILL_DIR}/scripts/excel.py" "<finished.xlsx>" --from "<source>" "<source>" --style <tech|cozy>
+   python "<skill>/scripts/excel.py" "<finished.xlsx>" --from "<source>" "<source>" --style <tech|cozy>
    ```
 
    `tech` is 「一份報表的誕生」, `cozy` 「貓咪的報表工作室」. `--sheet <name>` picks another sheet than the one the file opens on. Example: `examples/excel/report.xlsx` from `source-orders.xlsx` and `source-goods.xlsx`; `budget.xlsx` stands alone.

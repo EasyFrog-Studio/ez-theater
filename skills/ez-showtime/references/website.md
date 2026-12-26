@@ -6,7 +6,7 @@ A whole crew of pointers builds the user's page in a code editor at once. Each i
 2. **Build the show**:
 
    ```bash
-   python "${CLAUDE_SKILL_DIR}/scripts/website.py" "<page.html>" --style <tech|cozy>
+   python "<skill>/scripts/website.py" "<page.html>" --style <tech|cozy>
    ```
 
    `tech` is 「一個網頁的誕生」, `cozy` 「貓咪的網頁工作室」. The page is opened in a browser, so its scripts run and it may load what it links to from the internet, as when the user opens it. Example: `examples/website/cafe.html`, `launch.html`.

@@ -11,7 +11,7 @@ A crew edits the user's film again in a film editor window: import the clips, cu
 2. **Build the page**:
 
    ```bash
-   python "${CLAUDE_SKILL_DIR}/scripts/film.py" "<film.mp4>" --clips "<clip>" "<clip>" --sounds "<music>" --subtitles "<film.srt>" --style <tech|cozy>
+   python "<skill>/scripts/film.py" "<film.mp4>" --clips "<clip>" "<clip>" --sounds "<music>" --subtitles "<film.srt>" --style <tech|cozy>
    ```
 
    `tech` is 「一支影片的誕生」, `cozy` 「貓咪的剪輯工作室」. Example: `examples/film/cafe.mp4` with `clip1.mp4` to `clip9.mp4`, `music.m4a`, `rain.m4a` and `cafe.srt`.

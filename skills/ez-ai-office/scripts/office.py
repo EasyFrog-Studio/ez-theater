@@ -1,10 +1,10 @@
-"""Replay a Claude Code session as an animated office in one HTML file.
+"""Replay a Claude Code or Codex session as an animated office in one HTML file.
 
 python office.py <session id or transcript path> [--name NAME] [--style hacker|house|room] [--light day|dusk|night]
                  [--work code|video|document|slides|data]
 python office.py <session id or transcript path> --delegate MODEL < task.txt
 
-The second form sends a task to Codex, prints its answer and adds its turn to the replay of the session. The first one
+The second form, for a Claude Code session, sends a task to Codex, prints its answer and adds its turn to the replay. The first one
 prints the path of the page it wrote under ./ez-theater-output/.
 Only words from the lists below and plain numbers leave the transcript.
 """
@@ -38,7 +38,10 @@ KIND_OF = {"Read": "read", "Glob": "read", "Grep": "read", "Edit": "write", "Wri
 MODELS = ("opus", "sonnet", "haiku", "fable")
 OPENAI_MODELS = {
     "gpt-6.2-sol": ("codex", "GPT-6.2 Sol"), "gpt-6-sol": ("codex", "GPT-6 Sol"),
+    "gpt-6.1-sol": ("codex", "GPT-6.1 Sol"),
     "gpt-6.3-astra": ("gpt", "GPT-6.3 Astra"), "gpt-6.2-astra": ("gpt", "GPT-6.2 Astra"),
+    "gpt-6-astra": ("gpt", "GPT-6 Astra"), "gpt-6.1-terra": ("gpt", "GPT-6.1 Terra"),
+    "gpt-6-luna": ("gpt", "GPT-6 Luna"), "gpt-5.6-luna": ("gpt", "GPT-5.6 Luna"),
     "gpt-5.3-codex": ("codex", "GPT-5.3 Codex"), "gpt-5.2-codex": ("codex", "GPT-5.2 Codex"),
     "gpt-5-codex": ("codex", "GPT-5 Codex"), "gpt-5.4": ("gpt", "GPT-5.4"),
     "gpt-5.5": ("gpt", "GPT-5.5"), "gpt-5.4-mini": ("gpt", "GPT-5.4 Mini"),
@@ -60,6 +63,12 @@ TOOL_DEEDS = {
     "EnterPlanMode": ("擬定計畫", None), "ExitPlanMode": ("擬定計畫", None), "AskUserQuestion": ("詢問使用者", None),
     "ToolSearch": ("尋找工具", None),
 }
+# The steps of a Codex thread, each as the tool above that does the same; what is only said or thought is no step.
+CODEX_TALK = {"UserMessage", "AgentMessage", "Reasoning", "Plan", "HookPrompt", "ContextCompaction", "EnteredReviewMode", "ExitedReviewMode"}
+CODEX_TOOLS = {"started": "Agent", "interacted": "SendMessage", "interrupted": "TaskStop", "search": "WebSearch", "openPage": "WebFetch",
+               "findInPage": "WebFetch", "web.search": "WebSearch", "clock.sleep": "Monitor", "wait": "Monitor"}
+# Codex has no tool for reading: it reads with commands.
+CODEX_READS = {"查看檔案內容", "搜尋內容", "盤點檔案"}
 SKILL_DEEDS = {"code-review": ("審查程式", CHECK), "security-review": ("安全檢查", CHECK)}
 # The first rule that fits any part of a command line names the whole line, so the most telling deeds come first.
 COMMAND_DEEDS = [(re.compile(pattern, re.I), deed) for pattern, *deed in (
@@ -98,6 +107,8 @@ LEAD_IN = re.compile(r"\s*((do|then|else|elif|if|while|until|try|catch|finally|t
                      r"|xargs( -\S+( \d+)?)*|\w+=\S*)\s+)*")
 PROGRAM_PATH = re.compile(r"^(?:\S*[/\\])?([\w.-]+?)(?:\.exe)?(?=\s|$)")
 GIT_OPTIONS = re.compile(r"^git( -c \S+| --no-pager| --(git-dir|work-tree)=\S+)+", re.I)
+CODEX_FOLDERS = ("sessions", "archived_sessions")
+CODEX_STAMP = "????-??-??T??-??-??"
 TOKEN_KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 
 IDLE_CAP = 4
@@ -113,10 +124,15 @@ def find_session(text):
     path = pathlib.Path(text)
     if path.is_file():
         return path
-    found = list((pathlib.Path.home() / ".claude" / "projects").glob(f"*/{glob_safe(text)}.jsonl"))
+    home, name = pathlib.Path.home(), glob_safe(text)
+    found = [*(home / ".claude" / "projects").glob(f"*/{name}.jsonl"), *codex_threads(home / ".codex", f"rollout-{CODEX_STAMP}-{name}.jsonl")]
     if len(found) != 1:
         raise Refused(f"session not found: {len(found)} transcripts match the given id")
     return found[0]
+
+
+def codex_threads(home, name):
+    return [path for folder in CODEX_FOLDERS for path in (home / folder).rglob(name)]
 
 
 def glob_safe(text):
@@ -237,8 +253,75 @@ def read_actor(path, seen):
     return {"model": model, "modelLabel": label, "times": times, "calls": calls, "usage": list(usage.values())}
 
 
+def codex_calls(item):
+    """An item of a Codex thread as the calls it stands for, each (tool, what it was given, lines added)."""
+    kind = item["type"]
+    if kind in CODEX_TALK or (kind, item.get("kind")) == ("SubAgentActivity", "completed"):
+        return []
+    if kind == "CommandExecution":
+        return [("Bash", {"command": item["command"][-1]}, 0)]
+    if kind == "ImageView":
+        return [("Read", {"file_path": item["path"]}, 0)]
+    if kind == "FileChange":
+        return [codex_change(name, told, item["status"] == "completed") for name, told in item["changes"].items()]
+    if kind == "McpToolCall":
+        return [("mcp__", {}, 0)]
+    told = ((item.get("action") or {}).get("type"), item.get("kind"), item.get("tool"))
+    return [(next((CODEX_TOOLS[one] for one in told if one in CODEX_TOOLS), ""), {}, 0)]
+
+
+def codex_change(name, told, done):
+    if told["type"] == "delete":
+        return "Bash", {"command": "rm"}, 0
+    if told["type"] == "add":
+        return "Write", {"file_path": name}, len(told["content"].splitlines()) * done
+    return "Edit", {"file_path": name}, sum(line.startswith("+") for line in told["unified_diff"].splitlines()) * done
+
+
+def read_thread(path, seen):
+    """One Codex thread; `seen` holds turn, item and response ids of earlier files, which forks copy."""
+    models, times, calls, usage, items, older = collections.Counter(), [], [], [], 0, False
+    for line in rows(path):
+        told = line.get("payload") or {}
+        if line.get("type") == "turn_context" and told["turn_id"] not in seen:
+            seen.add(told["turn_id"])
+            models[told["model"]] += 1
+        elif line.get("type") == "token_usage_record" and told["response_id"] not in seen:
+            seen.add(told["response_id"])
+            usage.append((seconds(line["timestamp"]), told["usage"]["total_tokens"]))
+        elif told.get("type") in ("function_call", "custom_tool_call", "local_shell_call"):
+            older = True
+        elif told.get("type") == "item_completed":
+            items += 1
+            item, at, end = told["item"], told["started_at_ms"] / 1000, told["completed_at_ms"] / 1000
+            failed = int(item.get("status") not in (None, "completed"))
+            if item["id"] not in seen:
+                seen.add(item["id"])
+                for name, given, lines in codex_calls(item):
+                    deed = deed_of(name, given)
+                    kind = KINDS.index("read") if deed[0] in CODEX_READS else kind_of(name)
+                    calls.append((at, kind, *deed, lines, failed, end - at))
+    times = sorted([at for at, *_ in calls] + [at for at, _ in usage])
+    model, label = OPENAI_MODELS.get(max(models, key=models.get, default=""), ("other", None))
+    return {"model": model, "modelLabel": label, "times": times, "calls": calls, "usage": usage, "older": older and not items}
+
+
+def codex_helpers(path):
+    """The threads of the helpers a Codex thread sent out; a helper's file is never older than the lead's."""
+    lead = next(rows(path))["payload"]["id"]
+    home = next((folder.parent for folder in path.resolve().parents if folder.name in CODEX_FOLDERS), None)
+    beside = codex_threads(home, "rollout-*.jsonl") if home else path.parent.glob("rollout-*.jsonl")
+    for other in sorted(beside, key=lambda one: one.name):
+        if other.name > path.name:
+            told = next(rows(other), {}).get("payload") or {}
+            if (told.get("session_id"), told.get("thread_source")) == (lead, "subagent"):
+                yield other
+
+
 def delegate(path, model):
     """Run one Codex turn. Keep the prompt and answer out of the replay record."""
+    if is_codex(path):
+        raise Refused("a Codex session sends out its own helpers; --delegate is for a Claude Code session")
     prompt = sys.stdin.read()
     if not prompt.strip():
         raise Refused("Codex needs a task on stdin")
@@ -303,13 +386,25 @@ def codex_actor(path):
         raise Refused(f"damaged Codex task record: {path.name}") from None
 
 
+def is_codex(path):
+    return next(rows(path), {}).get("type") == "session_meta"
+
+
 def read_session(path):
     seen = set()
-    lead = read_actor(path, seen)
-    subs = [read_actor(p, seen) for p in sorted(path.with_suffix("").glob("subagents/**/*.jsonl"))]
-    subs.extend(codex_actor(p) for p in sorted(path.with_suffix("").glob("office-codex/*.json")))
+    if is_codex(path):
+        try:
+            lead, *subs = [read_thread(p, seen) for p in (path, *codex_helpers(path))]
+        except (KeyError, TypeError, AttributeError):
+            raise Refused("this Codex session is written in a form that cannot be read") from None
+    else:
+        lead = read_actor(path, seen)
+        subs = [read_actor(p, seen) for p in sorted(path.with_suffix("").glob("subagents/**/*.jsonl"))]
+        subs.extend(codex_actor(p) for p in sorted(path.with_suffix("").glob("office-codex/*.json")))
     subs = sorted((s for s in subs if s["times"]), key=lambda s: s["times"][0])
     if not any(a["calls"] for a in [lead, *subs]):
+        if lead.get("older"):
+            raise Refused("this session was recorded by an older version of Codex, in a form that cannot be replayed")
         raise Refused("this session has no tool calls to replay")
     return lead, subs
 
@@ -323,7 +418,7 @@ def playback(stamps, length):
     return lambda t: round(clock[t] / (now or 1) * length, 3)
 
 
-def make_show(lead, subs, name, work):
+def make_show(lead, subs, name, work, leader):
     everyone = [lead, *subs]
     calls = sorted(((t, i, *rest) for i, actor in enumerate(everyone) for t, *rest in actor["calls"]), key=lambda call: call[:3])
     actions = list(dict.fromkeys((deed, phase) for _, _, _, deed, phase, *_ in calls))
@@ -346,7 +441,7 @@ def make_show(lead, subs, name, work):
         calls = [(t, kinds.index(kind) + 1, kind, *rest) for t, _, kind, *rest in calls]
     return {
         "name": name, "work": work, "kinds": KINDS, "workSeconds": length, "realSeconds": round(last - stamps[0]),
-        "subagents": len(subs), "actors": actors,
+        "leader": leader, "subagents": len(subs), "actors": actors,
         "phases": PHASES, "actions": actions,
         "events": [[at(t), i, kind, word, lines, round(t - stamps[0]), actions.index((deed, phase)), failed, None if took is None else round(took)]
                    for t, i, kind, deed, phase, word, lines, failed, took in calls],
@@ -374,7 +469,7 @@ def main():
         if args.delegate:
             sys.stdin.reconfigure(encoding="utf-8")
             return delegate(path, args.delegate)
-        show = make_show(*read_session(path), args.name.strip(), args.work or WORKS[0])
+        show = make_show(*read_session(path), args.name.strip(), args.work or WORKS[0], "Codex" if is_codex(path) else "Claude")
     except (Refused, OSError) as why:
         sys.exit(str(why))
     title, scripts = STYLES[args.style]

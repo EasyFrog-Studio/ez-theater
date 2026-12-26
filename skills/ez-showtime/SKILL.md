@@ -9,6 +9,8 @@ disable-model-invocation: true
 
 Turn finished work into a looping **show**: one HTML file that looks impressive to anyone and stays true on a close look. What the user made is real in every show; only the workers, the order and the pace are acted. Reply in the user's language.
 
+`<skill>` stands for the folder this file is in; put its full path there in every command.
+
 ## 1. Pick the show
 
 | The user points at | Show | Follow |
@@ -19,7 +21,7 @@ Turn finished work into a looping **show**: one HTML file that looks impressive 
 
 When the request names none of these, or the user asks what this can do, [introduce the shows](#introduce-the-shows) first. Work you finished for them in this session counts as pointed at: offer the show that fits it.
 
-A conversation or "what the AI did" is not one of them: that is for the skill `ez-ai-office`. Tell the user to type `/ez-ai-office`, or to install it from the same repo.
+A conversation or "what the AI did" is not one of them: that is for the skill `ez-ai-office`. Tell the user to call it (`/ez-ai-office` in Claude Code, `$ez-ai-office` in Codex), or to install it from the same repo.
 
 Done when one show is chosen and you hold the file paths it needs.
 
@@ -33,7 +35,7 @@ Take it from the user's words; without a hint take the first one and say that th
 
 Read the reference of the show and follow it. Run the commands from the folder the user works in; a page lands in `./ez-theater-output/`. Done when the command has printed the page's path.
 
-A missing Python package or program: name it, and install it with `pip install -r "${CLAUDE_SKILL_DIR}/scripts/requirements.txt"` and `playwright install chromium` once the user agrees; ffmpeg comes with them.
+A missing Python package or program: name it, and install it with `pip install -r "<skill>/scripts/requirements.txt"` and `playwright install chromium` once the user agrees; ffmpeg comes with them.
 
 ## 4. Look, then hand over
 
@@ -64,4 +66,4 @@ The tone, for a user who writes Chinese:
 >
 > 你手邊有哪一種？沒有也沒關係，我先放一段範例給你看。
 
-They have nothing yet, or want to see it first → build one from `${CLAUDE_SKILL_DIR}/examples/` (invented material for every show; the references name the files) and tell them it is an example. Then go on with step 1.
+They have nothing yet, or want to see it first → build one from `<skill>/examples/` (invented material for every show; the references name the files) and tell them it is an example. Then go on with step 1.

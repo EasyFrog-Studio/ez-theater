@@ -70,7 +70,7 @@ const lampsAt = t => KINDS.map((_, kind) => Math.max(0, ...EVENTS.filter(e => e.
 const failedLately = t => EVENTS.some(e => e.failed && t >= e.t && t - e.t < 1.2);
 const houseMood = t => (t > CURTAIN ? 'happy' : failedLately(t) ? 'sad' : 'calm');
 const ROOM_MIXED = TEAM.some(actor => actor.model === 'codex' || actor.model === 'gpt');
-if (ROOM_MIXED) ACTORS[0].name = 'Claude 店長';
+if (ROOM_MIXED) ACTORS[0].name = `${SHOW.leader} 店長`;
 
 function drawActor(c, p, t) {
   const oops = p.job && p.job.failed, mood = p.pose === 'cheer' ? 'happy' : oops ? 'sad' : 'calm';
