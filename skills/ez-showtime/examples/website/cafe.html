@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨光咖啡</title>
+<style>
+:root { --cream: #fff7ec; --ink: #3b2418; --rust: #c8512d; --leaf: #2f5d50; --sun: #f6b04a; --paper: #ffffff; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font: 17px/1.8 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+header { position: sticky; top: 0; background: #fff7ecee; border-bottom: 1px solid #ecd9c2; z-index: 5; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-size: 24px; font-weight: 900; letter-spacing: .08em; }
+.logo span { color: var(--rust); }
+nav { display: flex; gap: 30px; font-weight: 700; }
+nav a:hover { color: var(--rust); }
+.button { display: inline-block; background: var(--rust); color: #fff; font-weight: 800; padding: 13px 28px; border-radius: 999px; box-shadow: 0 6px 0 #97371a; transition: transform .15s; }
+.button:hover { transform: translateY(-3px); }
+.button.plain { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.hero { background: linear-gradient(160deg, #ffd9a0, #ffb27c 55%, #f28b6a); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; padding: 80px 32px 90px; }
+.hero h1 { font-size: 68px; line-height: 1.16; font-weight: 900; }
+.hero p { font-size: 20px; margin: 22px 0 32px; max-width: 24em; }
+.hero .buttons { display: flex; gap: 16px; }
+.hero svg { width: 100%; }
+.facts { background: var(--leaf); color: #eaf6ee; }
+.facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding: 34px 32px; text-align: center; }
+.facts b { display: block; font-size: 40px; line-height: 1.2; color: var(--sun); }
+section { padding: 92px 0; }
+h2 { font-size: 42px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+.lead { font-size: 19px; color: #7a5a48; margin-bottom: 40px; }
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.card { background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px #8a4a2222; }
+.card svg { display: block; width: 100%; height: 190px; }
+.card div { padding: 22px 24px 26px; }
+.card h3 { font-size: 23px; }
+.card p { color: #7a5a48; font-size: 16px; margin: 6px 0 14px; }
+.price { font-weight: 900; font-size: 22px; color: var(--rust); }
+.story { background: var(--ink); color: #fbe9d3; }
+.story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.story svg { width: 100%; border-radius: 26px; }
+.story .lead { color: #d9b99b; }
+.steps { list-style: none; padding: 0; display: grid; gap: 18px; }
+.steps li { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; }
+.steps b { width: 52px; height: 52px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-size: 22px; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+blockquote { background: #ffe9cf; border-radius: 22px; padding: 28px; font-size: 18px; }
+blockquote footer { margin-top: 12px; font-size: 15px; color: #8a6248; }
+.visit { background: linear-gradient(#ffe2b8, #ffcf9b); text-align: center; }
+.visit table { margin: 0 auto 34px; border-collapse: collapse; font-size: 20px; }
+.visit td { padding: 10px 26px; border-bottom: 1px dashed #c98d5a; }
+.end { background: #2a1810; color: #cfae95; padding: 34px 0; font-size: 15px; }
+.end .wrap { display: flex; justify-content: space-between; }
+@media (max-width: 760px) {
+  nav { display: none; }
+  .hero .wrap, .story .wrap, .menu, .quotes { grid-template-columns: 1fr; }
+  .hero .wrap { padding: 44px 24px 54px; }
+  .hero h1 { font-size: 46px; }
+  .facts .wrap { grid-template-columns: 1fr 1fr; gap: 20px; }
+  section { padding: 60px 0; }
+  h2 { font-size: 33px; }
+  .end .wrap { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">晨光<span>咖啡</span></a><nav><a href="#menu">菜單</a><a href="#story">怎麼沖</a><a href="#words">客人說</a><a href="#visit">來坐坐</a></nav><a class="button" href="#visit">訂位</a></div></header>
+<div class="hero" id="top"><div class="wrap">
+  <div><h1>把早晨<br>慢慢沖開</h1><p>轉角的小店，每天七點亮燈。一杯手沖、一塊剛出爐的可頌，還有一隻不太理人的貓。</p><div class="buttons"><a class="button" href="#menu">看今天的菜單</a><a class="button plain" href="#story">我們怎麼沖</a></div></div>
+  <svg viewBox="0 0 520 440" role="img" aria-label="冒著熱氣的咖啡杯"><circle cx="270" cy="220" r="196" fill="#fff3d6"/><circle cx="270" cy="220" r="150" fill="#ffd27d"/><path d="M196 120c-16-26 18-40 2-70M262 112c-16-26 18-40 2-70M328 120c-16-26 18-40 2-70" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M400 206c78-14 84 96-22 92" fill="none" stroke="#fffaf2" stroke-width="24"/><path d="M130 176h280c0 112-34 178-140 178S130 288 130 176z" fill="#fffaf2"/><ellipse cx="270" cy="178" rx="140" ry="30" fill="#7a431f"/><path d="M214 176c26 16 86 16 112 0M234 170c18 10 54 10 72 0" fill="none" stroke="#fbe3c0" stroke-width="7" stroke-linecap="round"/><ellipse cx="270" cy="378" rx="188" ry="22" fill="#c8512d"/><ellipse cx="270" cy="370" rx="150" ry="13" fill="#e8764f"/></svg>
+</div></div>
+<div class="facts"><div class="wrap"><div><b>07:00</b>每天開門</div><div><b>12</b>款單品豆</div><div><b>3 分鐘</b>一壺手沖</div><div><b>1</b>隻店貓</div></div></div>
+<section id="menu"><div class="wrap"><h2>今天的菜單</h2><p class="lead">豆子換季，招牌不換。</p><div class="menu">
+  <article class="card"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice"><rect width="360" height="190" fill="#24464e"/><path d="M126 50h108l-34 50h-40z" fill="#fff3e0"/><rect x="146" y="104" width="68" height="60" rx="14" fill="#dff1f4" opacity=".55"/><rect x="146" y="132" width="68" height="32" rx="12" fill="#5a2c14"/><path d="M180 12v36" stroke="#cfeefa" stroke-width="5"/></svg><div><h3>晨光手沖</h3><p>柑橘、蜂蜜，尾巴有一點可可。</p><span class="price">$120</span></div></article>
+  <article class="card"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice"><rect width="360" height="190" fill="#c89263"/><circle cx="180" cy="95" r="78" fill="#fffaf2"/><circle cx="180" cy="95" r="62" fill="#8f5427"/><path d="M144 92c18 26 54 26 72 0M150 76c16 20 44 20 60 0M158 60c12 14 32 14 44 0M180 46v76" fill="none" stroke="#fff0da" stroke-width="7" stroke-linecap="round"/></svg><div><h3>榛果拿鐵</h3><p>自己磨的榛果醬，不加香精。</p><span class="price">$135</span></div></article>
+  <article class="card"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice"><rect width="360" height="190" fill="#e8743b"/><g fill="#f9cf7f" stroke="#c97b2c" stroke-width="3"><ellipse cx="118" cy="108" rx="24" ry="30"/><ellipse cx="146" cy="96" rx="26" ry="40"/><ellipse cx="180" cy="90" rx="28" ry="46"/><ellipse cx="214" cy="96" rx="26" ry="40"/><ellipse cx="242" cy="108" rx="24" ry="30"/></g></svg><div><h3>奶油可頌</h3><p>早上七點、下午三點各出一爐。</p><span class="price">$85</span></div></article>
+</div></div></section>
+<section class="story" id="story"><div class="wrap"><svg viewBox="0 0 480 420"><rect width="480" height="420" fill="#54718c"/><g fill="#cfe4ee" opacity=".7"><circle cx="70" cy="60" r="5"/><circle cx="150" cy="130" r="6"/><circle cx="360" cy="80" r="5"/><circle cx="420" cy="180" r="6"/><circle cx="300" cy="40" r="4"/><circle cx="220" cy="90" r="5"/></g><rect y="330" width="480" height="90" fill="#6d4430"/><path d="M300 330c70 0 80-60 60-110" stroke="#e8863a" stroke-width="22" fill="none" stroke-linecap="round"/><ellipse cx="240" cy="266" rx="74" ry="78" fill="#e8863a"/><ellipse cx="240" cy="290" rx="38" ry="48" fill="#fff3e2"/><circle cx="240" cy="166" r="56" fill="#e8863a"/><path d="M190 146l4-60 40 30zM290 146l-4-60-40 30z" fill="#e8863a"/><circle cx="218" cy="164" r="7" fill="#2b1a12"/><circle cx="262" cy="164" r="7" fill="#2b1a12"/><path d="M234 182h12l-6 7z" fill="#d9566a"/></svg>
+  <div><h2>三分鐘，三件事</h2><p class="lead">沒有秘訣，只是不趕。</p><ol class="steps"><li><b>1</b><span>現磨 18 克，粗細像砂糖。</span></li><li><b>2</b><span>92 度的水，先悶 30 秒。</span></li><li><b>3</b><span>分三次繞圈，沖到 290 毫升。</span></li></ol></div></div></section>
+<section id="words"><div class="wrap"><h2>客人說</h2><p class="lead">寫在杯墊背面的話，我們都留著。</p><div class="quotes"><blockquote>第一口就醒了，第二口才想起今天放假。<footer>靠窗的座位</footer></blockquote><blockquote>可頌掉了一桌，貓過來看了一眼就走。<footer>週三下午</footer></blockquote><blockquote>下雨天來最好，沒有人催你。<footer>角落沙發</footer></blockquote></div></div></section>
+<section class="visit" id="visit"><div class="wrap"><h2>來坐坐</h2><p class="lead">不用趕，燈會亮著。</p><table><tr><td>週一到週五</td><td>07:00 到 18:00</td></tr><tr><td>週六、週日</td><td>08:00 到 20:00</td></tr><tr><td>訂位電話</td><td>0900-000-000</td></tr></table><a class="button" href="#top">回到最上面</a></div></section>
+<footer class="end"><div class="wrap"><span>晨光咖啡，虛構的店，用來示範。</span><span>早安。</span></div></footer>
+</body>
+</html>

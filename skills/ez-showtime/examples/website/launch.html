@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜航 NOCTURNE</title>
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { background: #07080f; color: #e9ecff; font: 17px/1.75 "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+.in { width: min(1180px, 100% - 48px); margin-inline: auto; }
+.bar { position: absolute; inset: 0 0 auto; z-index: 1; padding: 26px 0; }
+.bar .in { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.bar ul { display: flex; gap: 28px; list-style: none; padding: 0; color: #a9b0da; }
+.cta { background: #c6ff4a; color: #10130a; padding: 12px 24px; border-radius: 8px; font-weight: 900; text-decoration: none; }
+.top { min-height: 760px; display: grid; align-items: end; padding-bottom: 72px; background: radial-gradient(900px 520px at 72% 34%, #3a2cff 0, #1a1360 42%, #07080f 76%); position: relative; overflow: hidden; }
+.top h1 { font-size: clamp(64px, 12.4vw, 178px); line-height: .92; font-weight: 900; letter-spacing: -.03em; }
+.top .row { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-top: 34px; }
+.top p { max-width: 30em; font-size: 20px; color: #c3c9f5; }
+.moon { position: absolute; right: 12%; top: 110px; width: 300px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #fff, #cfd4ff 38%, #7f86e8 70%, #2f2a9a); box-shadow: 0 0 120px #6d66ff; }
+.tick { background: #c6ff4a; color: #10130a; font-weight: 900; padding: 14px 0; white-space: nowrap; overflow: hidden; font-size: 20px; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; padding: 100px 0; }
+.box { background: #11142a; border: 1px solid #262b54; border-radius: 18px; padding: 28px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+.box h2 { font-size: 27px; line-height: 1.3; }
+.box p { color: #a9b0da; }
+.box.a { grid-column: span 4; background: linear-gradient(130deg, #ff5c8a, #ff9a4a); border: 0; color: #240a10; }
+.box.a p { color: #47141f; }
+.box.a h2 { font-size: 48px; line-height: 1.1; }
+.box.b { grid-column: span 2; }
+.box.c { grid-column: span 2; }
+.box.d { grid-column: span 4; }
+.bars { display: flex; align-items: end; gap: 9px; height: 120px; }
+.bars i { flex: 1; background: linear-gradient(#c6ff4a, #3fd3a0); border-radius: 5px 5px 0 0; }
+.dial { width: 130px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#8f7bff 0 72%, #262b54 0); display: grid; place-items: center; font-weight: 900; font-size: 26px; position: relative; }
+.dial::before { content: ""; position: absolute; inset: 16px; border-radius: 50%; background: #11142a; }
+.dial span { position: relative; }
+.plan { padding: 20px 0 110px; }
+.plan h2 { font-size: 56px; font-weight: 900; margin-bottom: 26px; }
+.plan dl { border-top: 1px solid #262b54; }
+.plan dl div { display: grid; grid-template-columns: 160px 1fr 200px; gap: 24px; padding: 22px 0; border-bottom: 1px solid #262b54; align-items: center; }
+.plan dt { color: #c6ff4a; font-weight: 900; font-size: 24px; }
+.plan dd { margin: 0; }
+.plan dd + dd { color: #a9b0da; text-align: right; }
+.last { background: #c6ff4a; color: #10130a; padding: 90px 0; }
+.last h2 { font-size: clamp(44px, 7vw, 96px); line-height: 1; font-weight: 900; margin-bottom: 34px; }
+.last .cta { background: #10130a; color: #c6ff4a; display: inline-block; }
+@media (max-width: 760px) {
+  .bar ul { display: none; }
+  .moon { width: 210px; right: -20px; }
+  .top .row { flex-direction: column; align-items: start; }
+  .box.a, .box.b, .box.c, .box.d { grid-column: 1 / -1; }
+  .plan dl div { grid-template-columns: 90px 1fr; }
+  .plan dd + dd { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="in"><strong>夜航</strong><ul><li>路線</li><li>觀測</li><li>登船</li></ul><a class="cta" href="#go">登船</a></div></nav>
+<main>
+<div class="top"><div class="moon"></div><div class="in"><h1>夜航<br>NOCTURNE</h1><div class="row"><p>一艘只在晚上出發的觀星船。關掉所有的燈，躺在甲板上，看銀河從頭頂流過去。</p><a class="cta" href="#go">看下一班船</a></div></div></div>
+<div class="tick"><div class="in">關燈出發 ✦ 不開喇叭 ✦ 每班 24 人 ✦ 關燈出發 ✦ 不開喇叭 ✦ 每班 24 人 ✦ 關燈出發</div></div>
+<div class="in grid">
+<div class="box a"><h2>四個小時，<br>沒有訊號</h2><p>離岸 18 公里，手機會安靜下來，你也會。</p></div>
+<div class="box b"><div class="dial"><span>72%</span></div><div><h2>無雲的夜</h2><p>過去一年的平均。</p></div></div>
+<div class="box c"><h2>毯子、熱湯、望遠鏡</h2><p>都在船上，人來就好。</p></div>
+<div class="box d"><h2>每月看得見流星的夜數</h2><div class="bars"><i style="height:30%"></i><i style="height:22%"></i><i style="height:26%"></i><i style="height:48%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:100%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:58%"></i><i style="height:86%"></i></div></div>
+</div>
+<div class="in plan"><h2>這一夜</h2><dl><div><dt>19:30</dt><dd>碼頭集合，發毯子</dd><dd>天還沒全黑</dd></div><div><dt>20:00</dt><dd>出港，關掉甲板燈</dd><dd>眼睛要二十分鐘才會習慣</dd></div><div><dt>21:10</dt><dd>停船，躺下</dd><dd>領航員小聲說星座</dd></div><div><dt>23:40</dt><dd>回港，喝湯</dd><dd>帶一點海風回家</dd></div></dl></div>
+<div class="last" id="go"><div class="in"><h2>下一班船，<br>新月那一夜</h2><a class="cta" href="#">留一個位子</a></div></div>
+</main>
+</body>
+</html>

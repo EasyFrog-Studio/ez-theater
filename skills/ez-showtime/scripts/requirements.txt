@@ -1,0 +1,5 @@
+numpy
+openpyxl
+pillow
+playwright
+imageio-ffmpeg
