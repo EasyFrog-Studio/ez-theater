@@ -2,7 +2,7 @@
 
 A whole crew of pointers analyses the user's file in a spreadsheet window at once. Each is somebody with one job and carries its name: some join the tables and carry one column each, others write formulas, fill, sum, dress the sheet or place charts, while the rest look at figures of finished columns, trace and check formulas, and compare joined values with their source. The raw table is there from the start. Steps overlap as far as the file allows; each takes whole columns, rows or tables, and stands in a list beside the sheet with its shape before and after (24 列 × 6 欄 → 24 列 × 9 欄).
 
-1. **Collect the files**: the finished `.xlsx`, and the files it was made from when the user has them (`.xlsx` or `.csv`, up to four). Ask for them: with sources, their tables come in and join on the real key; without, the show starts from the values already in the sheet. Done when you hold the paths.
+1. **Collect the files**: the finished `.xlsx`, and the files it was made from when the user has them (`.xlsx` or `.csv`, up to four). With sources, their tables come in and join on the real key; without, the show starts from the values already in the sheet. When the user named none, build without asking and say at the hand-over what sources would add. Done when you hold the paths.
 2. **Build the page**:
 
    ```bash
