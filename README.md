@@ -1,29 +1,29 @@
 # ez-theater
 
-**繁體中文** | [English](README.en.md)
+**English** | [繁體中文](README.zh-TW.md)
 
-把完成的作品或跟 AI 工作的過程，做成一段循環播放的動畫。
+Turn finished work, or a session of working with AI, into a looping animation.
 
-這個專案的目的，是把 AI 操作的抽象過程，轉換成視覺化的效果。
+The purpose of this project is to turn the abstract process of AI at work into something you can see.
 
-這裡是一組 [Claude Code](https://code.claude.com/docs) 的 skill，每一個都能單獨安裝。你給它一份做好的成品，它給你一個 HTML 檔，點兩下就能播，也可以再錄成影片。
+This is a set of skills for [Claude Code](https://code.claude.com/docs), and each one can be installed on its own. You give it a finished piece of work, and it gives you one HTML file. Double-click it to play it, or record it as a video.
 
-**內容和數字來自你的檔案或 AI 的工作紀錄；誰在動手、先後順序和速度，是演出來的。**
+**The content and the numbers come from your files or from the record of the AI's work. Who does it, in what order and how fast is acted.**
 
-## 有哪些 skill
+## The skills
 
-| Skill | 你有什麼 | 你會看到什麼 |
+| Skill | What you have | What you will see |
 |---|---|---|
-| `ez-ai-office` | 一段請 AI 做過事的 Claude Code 對話 | 一群像素小人在科技感的工作現場，或貓咪當店長的房子裡，把剛才做的事演一遍 |
-| `ez-showtime` | 一份做好的 Excel（`.xlsx`、`.xlsm`） | 一群滑鼠游標在試算表的視窗裡合併資料、整欄運算、畫出圖表 |
-| `ez-showtime` | 一支輸出好的影片 | 一群滑鼠游標在剪輯軟體的視窗裡，把它一段一段剪出來 |
-| `ez-showtime` | 一個能直接用瀏覽器打開的網頁檔（`.html`） | 一群滑鼠游標在程式編輯器裡寫它，旁邊的預覽一塊一塊長出來 |
+| `ez-ai-office` | A Claude Code session in which AI did some work | A crew of little pixel people acting out that work, in a high-tech control room or in a house run by a cat |
+| `ez-showtime` | A finished Excel file (`.xlsx`, `.xlsm`) | A crowd of mouse pointers merging data, filling whole columns and drawing charts in a spreadsheet window |
+| `ez-showtime` | An exported video | A crowd of mouse pointers cutting it together, piece by piece, in a film editor window |
+| `ez-showtime` | A web page file that opens directly in a browser (`.html`) | A crowd of mouse pointers writing it in a code editor, while the preview beside it grows block by block |
 
-Excel、影片、網頁各有**科技風**和**溫暖可愛風**。重播 AI 工作有三種場景：科技感的工作現場、貓咪的共享辦公室、貓店長的客廳。
+Excel, video and web page each come in a **high-tech style** and a **warm, cute style**. The AI work replay has three settings: a high-tech control room, an office shared with cats, and a living room run by a cat.
 
-## 安裝
+## Install
 
-先裝好 [Claude Code](https://code.claude.com/docs)、Git 和 Python 3.10 以上。Windows 請在 Git Bash 裡執行下面的指令。
+First install [Claude Code](https://code.claude.com/docs), Git and Python 3.10 or later. On Windows, run the commands below in Git Bash.
 
 ```bash
 git clone https://github.com/EasyDove/ez-theater.git
@@ -32,13 +32,13 @@ pip install -r skills/ez-showtime/scripts/requirements.txt
 playwright install chromium
 ```
 
-只想裝 AI 辦公室的話，`pip` 那行改成下面這樣，要裝的東西比較少。`playwright` 那行還是要執行：
+If you only want the AI office, use this `pip` line instead. It installs less. You still need the `playwright` line:
 
 ```bash
 pip install -r skills/ez-ai-office/scripts/requirements.txt
 ```
 
-再把想要的 skill 整個資料夾複製到你的 skills 資料夾，只要一個就只複製那一個。Windows 也可以用檔案總管，複製到 `C:\Users\你的名稱\.claude\skills`，沒有這個資料夾就自己建一個：
+Then copy the whole folder of each skill you want into your skills folder. If you want only one, copy only that one. On Windows you can also use File Explorer and copy it to `C:\Users\your-name\.claude\skills`; create that folder if it is not there:
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -46,96 +46,96 @@ cp -r skills/ez-ai-office ~/.claude/skills/
 cp -r skills/ez-showtime ~/.claude/skills/
 ```
 
-## 怎麼用
+## How to use it
 
-在放檔案的資料夾打開 Claude Code，輸入其中一個：
+Open Claude Code in the folder that holds your files, and type one of these:
 
 ```text
 /ez-ai-office
 /ez-showtime
 ```
 
-不知道要什麼也沒關係，它會先用白話介紹，手邊沒東西就先放一段範例給你看。
+Not sure what you want? That's fine. It introduces itself in plain words first, and if you have nothing at hand it plays an example for you.
 
-已經知道要什麼，就直接說：
-
-```text
-/ez-ai-office 把剛剛做的事重播成駭客風
-/ez-showtime 幫 月報.xlsx 做一段酷炫的，來源是 訂單.xlsx 和 商品.xlsx
-/ez-showtime 廣告片.mp4 做成可愛風，CapCut 草稿在 廣告片草稿 資料夾
-/ez-showtime 把 旅行.mp4 做成酷炫的，素材在 clips 資料夾，配樂是 music.mp3，字幕是 旅行.srt
-/ez-showtime 把 index.html 做成動畫，再錄成影片
-```
-
-也可以先請 AI 分析 Excel 檔，再用做好的試算表製作動畫。等第一步存檔後，再送出第二步，有原始資料也可以一起給。如果它說公式沒有計算結果，用 Excel 打開檔案存一次，再試就好。
+If you already know, just say so:
 
 ```text
-請分析 Excel 檔「銷售.xlsx」，在同一張工作表保留銷售明細、加入每月銷售總額與圖表，存成「銷售分析.xlsx」。
-/ez-showtime 把 銷售分析.xlsx 做成動畫，來源是 銷售.xlsx
+/ez-ai-office replay what we just did, hacker style
+/ez-showtime make a cool one from report.xlsx, the sources are orders.xlsx and goods.xlsx
+/ez-showtime make a cute one from ad.mp4, the CapCut draft is in the ad-draft folder
+/ez-showtime make a cool one from trip.mp4, the footage is in the clips folder, the music is music.mp3, the subtitles are trip.srt
+/ez-showtime animate index.html, then record it as a video
 ```
 
-成品會放在你目前資料夾的 `ez-theater-output/`。點兩下打開，按 F11 全螢幕。
+You can ask AI to analyse an Excel file first, then animate the finished spreadsheet. Once the spreadsheet is saved, run the second step. You can also provide the original data. If it says the formulas have no stored results, open the file in Excel, save it once and try again.
 
-## 哪些是真的，哪些是演的
+```text
+Analyse the Excel file sales.xlsx. Keep the sales rows and add monthly totals and a chart on the same worksheet. Save it as sales-analysis.xlsx.
+/ez-showtime animate sales-analysis.xlsx, using sales.xlsx as the source
+```
 
-| | 真的 | 演的 |
+The result is saved in `ez-theater-output/` in your current folder. Double-click to open it, and press F11 for full screen.
+
+## What is real and what is acted
+
+| | Real | Acted |
 |---|---|---|
-| 重播 AI 工作 | 次數、行數、時間、成功和失敗 | 小人的動作、大螢幕上的示意圖 |
-| Excel | 讀到的數值、公式、顏色、圖表，還有對得上的來源欄位 | 滑鼠游標、先後順序、速度 |
-| 影片 | 畫面、長度、字幕、音量；剪接點來自草稿，沒有草稿就從畫面判斷 | 滑鼠游標、先後順序、速度 |
-| 網頁 | 區塊、程式碼、樣式規則、每一步的預覽畫面、手機版 | 滑鼠游標、先後順序、速度 |
+| AI work replay | Counts, lines, times, successes and failures | What the little people do, and the pictures on the big screen |
+| Excel | The values, formulas, colours and charts it can read, and the source columns it can match | The pointers, the order and the speed |
+| Video | The pictures, length, subtitles and volume; the cuts come from the draft, or are judged from the pictures when there is none | The pointers, the order and the speed |
+| Web page | The blocks, the code, the style rules, the preview at each step, and the phone version | The pointers, the order and the speed |
 
-## 隱私
+## Privacy
 
-- 特效在你的電腦上做，不會另外上傳檔案。唯一的例外是你主動要 `ez-ai-office` 派 OpenAI 的 AI 同事做事：任務內容和它讀到的檔案會經由你電腦上的 Codex CLI 送給 OpenAI，它也能修改目前資料夾裡的檔案。你沒答應，就不會派。Claude 會看你的檔案和做好的畫面，這跟平常用 Claude Code 一樣。網頁特效會用瀏覽器打開你的網頁，網頁裡的程式會照常執行，也會照常連到網路。
-- 文字裡的姓名、電話、地址、帳號，會依規則自動模糊，但一定有漏網的。**影片和圖片裡的人臉、螢幕、文件都不會自動遮。**
-- 重播 AI 工作時，畫面只有固定的詞和數字（會出現 pytest、npm 這類程式名），以及你自己取的名稱，沒有檔名、完整指令或對話。
-- **分享之前，自己從頭到尾看一遍。** 要多遮什麼字，或影片的哪幾秒，直接跟它說。
+- The shows are made on your computer, and no files are uploaded anywhere else. The one exception is when you ask `ez-ai-office` to send out OpenAI workers: the task and the files they read then go to OpenAI through the Codex CLI on your computer, and they can change files in the current folder. It never does this unless you agree. Claude sees your files and the finished pictures, just as it does whenever you use Claude Code. The web page show opens your page in a browser, so its scripts run and it connects to the internet as usual.
+- Names, phone numbers, addresses and account numbers in text are blurred automatically by rules, but some will always slip through. **Faces, screens and documents inside videos and pictures are not blurred automatically.**
+- A replay of AI work shows only a fixed set of words and numbers (program names such as pytest and npm do appear), plus a name if you chose one. It shows no file names, full commands or conversations.
+- **Watch the result yourself from start to end before you share it.** If you want more words hidden, or certain seconds of a video, just say so.
 
-## 已知限制
+## Known limits
 
-- 畫面上的字是繁體中文。
-- Excel 一次演一張工作表。表格太大時只演左上角的部分，列數、欄數這些統計還是整張的。很長的網頁也只演前段。
-- 有些內容讀不到或畫不出來，例如由程式產生的網頁原始碼。這時 Claude 會告訴你少了什麼。
-- CapCut 沒有公開草稿格式。讀不懂，或剪接點跟影片對不上時，它會停下來說原因，Claude 再改用影片本身判斷。
-- 動畫沒有聲音。
-- 影片剪輯特效和錄影片需要 ffmpeg；上面的安裝步驟已經包含一份。限制電腦用量的工具只能在有 NVIDIA 顯示卡的 Windows 上用。
+- The text on screen is in Traditional Chinese.
+- The Excel show covers one worksheet at a time. For a very large table, only the top left part is acted out, while counts such as rows and columns still cover the whole sheet. For a very long web page, too, only the first part is shown.
+- Some things cannot be read or drawn, such as the source of a page made by a script. Claude then tells you what is missing.
+- CapCut does not publish its draft format. When a draft cannot be read, or its cuts do not match the video, the tool stops and says why, and Claude works from the video itself instead.
+- The animations have no sound.
+- The video show and video recording need ffmpeg, which the install steps above already include. The tool that limits how much of your computer is used works only on Windows with an NVIDIA graphics card.
 
-## 資料夾
+## Folders
 
 ```text
 skills/
-├─ ez-ai-office/      重播 AI 工作
-└─ ez-showtime/       Excel、影片、網頁
-   ├─ SKILL.md        選特效、介紹、交件的流程
-   ├─ references/     每種特效的做法
-   ├─ scripts/        指令；readers/ 負責讀檔和遮個資
-   ├─ assets/         畫面；shared/ 是共用的，其他一種特效一個資料夾
-   └─ examples/       假資料，拿來試播
-tests/                測試
+├─ ez-ai-office/      replays AI work
+└─ ez-showtime/       Excel, video, web page
+   ├─ SKILL.md        choosing a show, introducing it, handing it over
+   ├─ references/     how each show is made
+   ├─ scripts/        the commands; readers/ reads files and hides private data
+   ├─ assets/         the visuals; shared/ is common, the rest is one folder per show
+   └─ examples/       made-up material to try it with
+tests/                the tests
 ```
 
-## 改它
+## Changing it
 
 ```bash
 pip install pytest
 python -m pytest tests
 ```
 
-先照上面的步驟裝好 `ez-showtime` 的套件。全部約 1,850 項，會開很多次瀏覽器，要跑一陣子；只改一種特效時，跑它自己的測試檔就好。
+Install the `ez-showtime` packages first, as described above. There are about 1,850 tests. They open a browser many times, so they take a while. If you change only one show, running its own test file is enough.
 
-限制電腦用量的工具，測試只能在有 NVIDIA 顯示卡的 Windows 上跑。其他電腦請略過它：
+The tests of the tool that limits computer use run only on Windows with an NVIDIA graphics card. On other computers, leave them out:
 
 ```bash
 python -m pytest tests --ignore=tests/test_run_capped.py
 ```
 
-- 每種特效分三段：`scripts/readers/`（重播 AI 工作是 `ez-ai-office` 的 `scripts/office.py`）讀檔 → `*-plan.js` 或 `clock.js` 決定什麼時候做什麼 → 其他檔案負責畫。
-- 畫面上任何一刻都只由時間決定，所以可以跳著播，也能逐格錄影。
-- 每個 skill 要能單獨安裝，所以兩邊都用到的檔案（`stage.py`、`video.py`、`run_capped.py`、`page.html`、`references/video.md` 和 `shared/` 裡的三個 JS）各放一份。改了一邊就複製到另一邊，`tests/test_skills.py` 會檢查兩邊一樣。
-- 一個頁面的 JS 檔全部合在一起，最外層的名稱不能重複。
-- 重播 AI 工作的頁面，只能出現寫死在 `ez-ai-office` 的 `scripts/`、`assets/office/` 裡的詞、數字，和使用者自己取的名稱。新增動作時請守住這條。
+- Each show has three stages: `scripts/readers/` (for the AI work replay, `scripts/office.py` in `ez-ai-office`) reads the files → `*-plan.js` or `clock.js` decides what happens when → the other files draw it.
+- Every moment on screen depends only on the time, so you can jump around in it or record it frame by frame.
+- Each skill must work when installed alone, so the files both need (`stage.py`, `video.py`, `run_capped.py`, `page.html`, `references/video.md` and the three JS files in `shared/`) exist once in each. After changing one, copy it to the other. `tests/test_skills.py` checks that they match.
+- All the JS files of a page are joined into one, so top-level names must not repeat.
+- The AI work replay may show only words written in `scripts/` and `assets/office/` of `ez-ai-office`, numbers, and a name the user chose. Please keep to this when you add new actions.
 
-## 授權
+## License
 
-[MIT](LICENSE) © 2026 Easy老鴿。可以自由使用和修改；散布時，要保留著作權和授權聲明。
+[MIT](LICENSE) © 2026 EasyDove. You are free to use and change it. When you pass it on, keep the copyright and license notices.
